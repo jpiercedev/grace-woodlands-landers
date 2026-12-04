@@ -10,6 +10,13 @@ export function middleware(request: NextRequest) {
     return NextResponse.next()
   }
 
+  // Redirect only the legacy Christmas homepage; keep every other host/path unchanged.
+  if (hostname.split(':')[0].toLowerCase() === 'christmas.gracewoodlands.com') {
+    const url = new URL('https://www.gracewoodlands.com/christmas/')
+    url.search = request.nextUrl.search
+    return NextResponse.redirect(url, 307)
+  }
+
   // Extract subdomain
   // Handles: christmas.gracewoodlands.com, welcome.gracewoodlands.com
   // Also handles local development: christmas.localhost:3000
